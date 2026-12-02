@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de Padrinhos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3eff5; --card: #fff; --ink: #2a2132; --muted: #6d6277;
+    --plum: #6b2d5c; --gold: #a97a2c; --line: #e1d8e6;
+    --display: "Cormorant Garamond", Georgia, serif;
+    --body: "Karla", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; padding: 24px 16px 48px; }
+  main { max-width: 460px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 26px 30px; box-shadow: 0 12px 40px rgba(107,45,92,.10); }
+  .tag { margin: 0 0 14px; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  h1 { margin: 0 0 6px; text-align: center; font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; color: var(--plum); text-wrap: balance; }
+  .names { margin: 0 0 24px; text-align: center; font-family: var(--display); font-style: italic; font-size: 24px; color: var(--muted); }
+  hr { height: 1px; background: var(--line); border: 0; margin: 0 0 22px; }
+  .msg { margin: 0 0 22px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0 0 28px; padding: 16px 18px; background: var(--bg); border-radius: 14px; font-size: 16px; }
+  dt { font-weight: 700; color: var(--plum); }
+  dd { margin: 0; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  button, .btn { font: inherit; font-weight: 700; min-height: 52px; border-radius: 14px; border: 2px solid var(--plum); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 20px; }
+  .yes, .wa { background: var(--plum); color: #fff; }
+  .maybe, .copy { background: transparent; color: var(--plum); }
+  .reply { margin-top: 24px; padding: 20px; border-radius: 14px; border: 1px solid var(--line); text-align: center; }
+  .reply[hidden] { display: none; }
+  .reply h2 { margin: 0 0 6px; font-family: var(--display); font-size: 28px; color: var(--plum); }
+  .reply p { margin: 0 0 16px; color: var(--muted); }
+  .row { display: flex; flex-direction: column; gap: 10px; }
+  .foot { margin: 26px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">Convite especial</p>
+  <h1>Você aceita ser nosso padrinho?</h1>
+  <p class="names">Pedro &amp; Calli</p>
+  <hr>
+  <p class="msg">Existem pessoas que estiveram com a gente em cada fase da nossa história. Você é uma delas. No dia em que a gente disser "sim", queremos você bem pertinho, vendo tudo de perto.</p>
+  <dl>
+    <dt>Data</dt><dd>Sábado, 20 de março de 2027</dd>
+    <dt>Horário</dt><dd>16h, cerimônia</dd>
+    <dt>Local</dt><dd>Praça da Liberdade, Savassi, Belo Horizonte, MG</dd>
+    <dt>Traje</dt><dd>Passeio completo</dd>
+  </dl>
+  <div class="actions">
+    <button type="button" class="yes" id="yes">Aceito, com muita alegria</button>
+    <button type="button" class="maybe" id="maybe">Preciso conversar com vocês</button>
+  </div>
+  <section class="reply" id="reply" hidden>
+    <h2 id="rt"></h2>
+    <p id="rx"></p>
+    <div class="row">
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar resposta no WhatsApp</a>
+      <button type="button" class="copy" id="copy">Copiar resposta</button>
+    </div>
+  </section>
+  <p class="foot">Página de teste. Data e horário são fictícios.</p>
+</main>
+<script>
+  var answers = {
+    yes: { t: "Obrigado, padrinho!", x: "Sua resposta está pronta. Envie para a gente.", m: "Aceito ser padrinho/madrinha do casamento de vocês! Contem comigo." },
+    maybe: { t: "Sem pressa.", x: "Mande uma mensagem e a gente conversa.", m: "Fiquei muito feliz com o convite! Podemos conversar um pouquinho antes de eu responder?" }
+  };
+  var cur = null;
+  function show(k) {
+    cur = answers[k];
+    document.getElementById("rt").textContent = cur.t;
+    document.getElementById("rx").textContent = cur.x;
+    document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(cur.m);
+    document.getElementById("copy").textContent = "Copiar resposta";
+    document.getElementById("reply").hidden = false;
+  }
+  document.getElementById("yes").onclick = function () { show("yes"); };
+  document.getElementById("maybe").onclick = function () { show("maybe"); };
+  document.getElementById("copy").onclick = function () {
+    var b = this;
+    try {
+      navigator.clipboard.writeText(cur.m).then(function () { b.textContent = "Copiado"; }, function () { b.textContent = "Não foi possível copiar"; });
+    } catch (e) { b.textContent = "Não foi possível copiar"; }
+  };
+</script>
+</body>
+</html>
